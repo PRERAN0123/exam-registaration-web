@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <title>Exam Registration | CampusConnect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CampusConnect home">
+      <span class="brand-mark">CC</span>
+      <span><strong>Campus</strong>Connect</span>
+    </a>
+    <span class="secure-label"><span aria-hidden="true">&#9679;</span> Secure registration</span>
+  </header>
+
+  <main class="shell">
+    <aside class="intro">
+      <div class="intro-content">
+        <span class="eyebrow">Examination 2026</span>
+        <h1>Start your exam<br><em>registration.</em></h1>
+        <p>Complete your application in a few simple steps. Your details are securely recorded and confirmation is generated instantly.</p>
+
+        <ol class="steps" aria-label="Registration progress">
+          <li class="active"><span>1</span><div><strong>Personal details</strong><small>Name and contact</small></div></li>
+          <li><span>2</span><div><strong>Education</strong><small>Qualification and course</small></div></li>
+          <li><span>3</span><div><strong>Confirmation</strong><small>Review and submit</small></div></li>
+        </ol>
+      </div>
+    </aside>
+
+    <section class="form-panel">
+      <form id="regForm" action="submit.php" method="post" novalidate>
+        <div class="form-heading">
+          <div>
+            <span class="section-count">01</span>
+            <h2>Personal information</h2>
+          </div>
+          <span class="required-note">* Required fields</span>
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Full name *</span><input name="name" maxlength="60" autocomplete="name" placeholder="Enter your full name"><small></small></label>
+          <label class="field"><span>Email address *</span><input type="email" name="email" maxlength="100" autocomplete="email" placeholder="name@example.com"><small></small></label>
+          <label class="field"><span>Mobile number *</span><input type="tel" name="phone" maxlength="15" autocomplete="tel" placeholder="+91 98765 43210"><small></small></label>
+          <label class="field"><span>Date of birth *</span><input type="date" name="dob"><small></small></label>
+          <label class="field"><span>Gender *</span><select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select><small></small></label>
+          <label class="field"><span>Exam / course *</span><select name="course"><option value="">Select course</option><option>Web Development</option><option>Data Science</option><option>Cloud Computing</option><option>Cyber Security</option></select><small></small></label>
+          <label class="field wide"><span>Highest qualification *</span><input name="qualification" maxlength="80" placeholder="Example: Bachelor of Computer Applications"><small></small></label>
+          <label class="field wide"><span>Permanent address *</span><textarea name="address" rows="3" maxlength="250" placeholder="House, street, city and postal code"></textarea><small></small></label>
+          <label class="consent wide"><input type="checkbox" name="consent" value="yes"><span>I confirm that the information provided is accurate and I agree to the exam registration terms.</span><small></small></label>
+        </div>
+
+        <p id="formError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="primary">Submit registration <span aria-hidden="true">&#8594;</span></button>
+        </div>
+      </form>
+
+      <section id="result" class="result" tabindex="-1" hidden>
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <span class="eyebrow dark">Registration complete</span>
+        <h2>Your application is confirmed</h2>
+        <p class="success-copy">Keep your reference number for future correspondence.</p>
+        <div class="reference-card"><span>Reference number</span><strong id="ref"></strong><small id="time"></small></div>
+        <table><tbody id="details"></tbody></table>
+        <div class="actions">
+          <button type="button" id="print" class="primary">Print confirmation</button>
+          <button type="button" id="again" class="secondary">New registration</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
